@@ -176,7 +176,7 @@ export default function ReportsPage() {
           <p className="text-gray-500">Analyse des performances</p>
         </div>
         <div className="flex bg-white rounded-xl shadow-sm border border-gray-100 p-1">
-          {(['week', 'month', 'year', 'custom'] as const).map(period => (
+          {(['week', 'month', 'year'] as const).map(period => (
             <button
               key={period}
               onClick={() => setSelectedPeriod(period)}
@@ -193,14 +193,10 @@ export default function ReportsPage() {
       </div>
 
       <div className='flex flex-wrap items-center gap-3 bg-white rounded-xl border border-gray-200 px-4 py-3'>
-        {selectedPeriod === 'custom' ? (
-          <>
-            <label className='text-sm text-gray-600'>Du <input type='date' value={repFrom} onChange={e => setRepFrom(e.target.value)} className='ml-1 px-2 py-1 border rounded-lg text-sm' /></label>
-            <label className='text-sm text-gray-600'>Au <input type='date' value={repTo} onChange={e => setRepTo(e.target.value)} className='ml-1 px-2 py-1 border rounded-lg text-sm' /></label>
-          </>
-        ) : (
-          <label className='text-sm text-gray-600'>Choisir la date <input type='date' value={repRef} onChange={e => setRepRef(e.target.value)} className='ml-1 px-2 py-1 border rounded-lg text-sm' /></label>
-        )}
+        {/* ligne-du-au */}
+        {selectedPeriod !== 'custom' && (<label className='text-sm text-gray-600'>Choisir la date <input type='date' value={repRef} onChange={e => setRepRef(e.target.value)} className='ml-1 px-2 py-1 border rounded-lg text-sm' /></label>)}
+        <label className='text-sm text-gray-600'>Du <input type='date' value={repFrom} onChange={e => { setRepFrom(e.target.value); setSelectedPeriod('custom'); }} className='ml-1 px-2 py-1 border rounded-lg text-sm' /></label>
+        <label className='text-sm text-gray-600'>Au <input type='date' value={repTo} onChange={e => { setRepTo(e.target.value); setSelectedPeriod('custom'); }} className='ml-1 px-2 py-1 border rounded-lg text-sm' /></label>
         <span className='text-sm font-medium text-amber-700'>Du {format(periodRange.fromDate, 'EEE dd/MM/yyyy', { locale: fr })} au {format(periodRange.toDate, 'EEE dd/MM/yyyy', { locale: fr })}</span>
       </div>
 
