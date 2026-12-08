@@ -982,6 +982,14 @@ const openDocs = async (kind: string) => {
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead className="bg-gray-50">
+                  {/* ligne-totaux-haut */}
+                  <tr className="bg-emerald-50 border-t border-emerald-100">
+                    <td colSpan={4} className="px-4 py-2 text-right text-sm font-bold text-gray-700">Total général</td>
+                    <td className="px-4 py-2 text-right text-sm font-bold text-gray-900">{customerStats.totalAchats.toLocaleString()}</td>
+                    <td className="px-4 py-2 text-right text-sm font-bold text-emerald-600">{customerStats.totalPaye.toLocaleString()}</td>
+                    <td className="px-4 py-2 text-right text-sm font-bold text-red-600">{customerStats.totalReste.toLocaleString()}</td>
+                    <td colSpan={2} />
+                  </tr>
                   <tr>
                     <th className="px-4 py-3 text-left text-sm font-medium text-gray-600">Date</th>
                     <th className="px-4 py-3 text-left text-sm font-medium text-gray-600">Produit</th>
@@ -992,14 +1000,6 @@ const openDocs = async (kind: string) => {
                     <th className="px-4 py-3 text-right text-sm font-medium text-gray-600">Reste</th>
                     <th className="px-4 py-3 text-center text-sm font-medium text-gray-600">Statut</th>
                     <th className="px-4 py-3 text-right text-sm font-medium text-gray-600">Actions</th>
-                  </tr>
-                  {/* ligne-totaux-haut */}
-                  <tr className="bg-emerald-50 border-t border-emerald-100">
-                    <td colSpan={4} className="px-4 py-2 text-right text-sm font-bold text-gray-700">Total général</td>
-                    <td className="px-4 py-2 text-right text-sm font-bold text-gray-900">{customerStats.totalAchats.toLocaleString()}</td>
-                    <td className="px-4 py-2 text-right text-sm font-bold text-emerald-600">{customerStats.totalPaye.toLocaleString()}</td>
-                    <td className="px-4 py-2 text-right text-sm font-bold text-red-600">{customerStats.totalReste.toLocaleString()}</td>
-                    <td colSpan={2} />
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-100">
