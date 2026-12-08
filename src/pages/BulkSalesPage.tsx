@@ -79,6 +79,17 @@ export default function BulkSalesPage() {
   const [search, setSearch] = useState('');
   const clientSearchRef = useRef<HTMLInputElement>(null);
   useEffect(() => { if (!selectedCustomerId) setTimeout(() => clientSearchRef.current?.focus(), 50); }, [selectedCustomerId]);
+  // echap-retour
+  useEffect(() => {
+    if (!selectedCustomerId) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      if (document.querySelector('.fixed.inset-0')) return;
+      setSelectedCustomerId(null); setSearch('');
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [selectedCustomerId]);
   const [fiscalInfo, setFiscalInfo] = useState<FiscalInfo | null>(null);
   const [activeTab, setActiveTab] = useState<'ventes' | 'tarifs'>('ventes');
   const [showFactureModal, setShowFactureModal] = useState(false);
