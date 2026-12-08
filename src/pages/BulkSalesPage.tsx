@@ -910,8 +910,8 @@ const openDocs = async (kind: string) => {
 
         {activeTab === 'ventes' && (
           <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-            <div className='px-4 py-3 border-b border-gray-100'>
-              <div className='flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-xl px-3 py-2'>
+            <div className='px-4 py-3 border-b border-gray-100 flex items-center justify-between gap-3'>
+              <div className='flex items-center gap-2 w-1/2 bg-gray-50 border border-gray-200 rounded-xl px-3 py-2'>
                 <Search size={16} className='text-gray-400' />
                 <input type='text' value={daySearch} onChange={e => setDaySearch(e.target.value)} placeholder='Rechercher une journee de vente (ex : 12/11 ou 12/11/2026)...' className='flex-1 bg-transparent outline-none text-sm' />
                 {daySearch && (<button type='button' onClick={() => setDaySearch('')} className='text-xs text-gray-400 hover:text-gray-600'>Effacer</button>)}
