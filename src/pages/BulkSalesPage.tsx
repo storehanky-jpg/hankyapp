@@ -953,10 +953,7 @@ const openDocs = async (kind: string) => {
                 {daySearch && (<button type='button' onClick={() => setDaySearch('')} className='text-xs text-gray-400 hover:text-gray-600'>Effacer</button>)}
               </div>
             
-              <div className='flex items-center gap-4 text-sm whitespace-nowrap flex-shrink-0'>
-                <span className='text-gray-600'>Total <b className='text-gray-900'>{customerStats.totalAchats.toLocaleString()}</b></span>
-                <span className='text-emerald-600'>Versé <b className='text-emerald-700'>{customerStats.totalPaye.toLocaleString()}</b></span>
-                <span className='text-red-500'>Reste <b className='text-red-600'>{customerStats.totalReste.toLocaleString()}</b></span>
+              <div className='flex items-center flex-shrink-0'>
                 <button type='button' onClick={() => setShowVersement(true)} className='px-3 py-2 bg-emerald-500 text-white rounded-xl hover:bg-emerald-600 text-sm font-medium shadow-sm'>Versement</button>
               </div>
               {showVersement && (
@@ -995,6 +992,14 @@ const openDocs = async (kind: string) => {
                     <th className="px-4 py-3 text-right text-sm font-medium text-gray-600">Reste</th>
                     <th className="px-4 py-3 text-center text-sm font-medium text-gray-600">Statut</th>
                     <th className="px-4 py-3 text-right text-sm font-medium text-gray-600">Actions</th>
+                  </tr>
+                  {/* ligne-totaux-haut */}
+                  <tr className="bg-emerald-50 border-t border-emerald-100">
+                    <td colSpan={4} className="px-4 py-2 text-right text-sm font-bold text-gray-700">Total général</td>
+                    <td className="px-4 py-2 text-right text-sm font-bold text-gray-900">{customerStats.totalAchats.toLocaleString()}</td>
+                    <td className="px-4 py-2 text-right text-sm font-bold text-emerald-600">{customerStats.totalPaye.toLocaleString()}</td>
+                    <td className="px-4 py-2 text-right text-sm font-bold text-red-600">{customerStats.totalReste.toLocaleString()}</td>
+                    <td colSpan={2} />
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-100">
