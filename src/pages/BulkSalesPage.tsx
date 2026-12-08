@@ -946,16 +946,8 @@ const openDocs = async (kind: string) => {
 
         {activeTab === 'ventes' && (
           <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-            <div className='px-4 py-3 border-b border-gray-100 flex items-center justify-between gap-3'>
-              <div className='flex items-center gap-2 w-1/3 min-w-0 bg-gray-50 border border-gray-200 rounded-xl px-3 py-2'>
-                <Search size={16} className='text-gray-400' />
-                <input type='text' value={daySearch} onChange={e => setDaySearch(e.target.value)} placeholder='Rechercher une journee de vente (ex : 12/11 ou 12/11/2026)...' className='flex-1 bg-transparent outline-none text-sm' />
-                {daySearch && (<button type='button' onClick={() => setDaySearch('')} className='text-xs text-gray-400 hover:text-gray-600'>Effacer</button>)}
-              </div>
+            <div className=''>
             
-              <div className='flex items-center flex-shrink-0'>
-                <button type='button' onClick={() => setShowVersement(true)} className='px-3 py-2 bg-emerald-500 text-white rounded-xl hover:bg-emerald-600 text-sm font-medium shadow-sm'>Versement</button>
-              </div>
               {showVersement && (
                 <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4'>
                   <div className='bg-white rounded-2xl shadow-xl w-full max-w-sm p-5 space-y-4'>
@@ -982,13 +974,22 @@ const openDocs = async (kind: string) => {
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead className="bg-gray-50">
-                  {/* ligne-totaux-haut */}
-                  <tr className="bg-emerald-50 border-t border-emerald-100">
-                    <td colSpan={4} className="px-4 py-2 text-right text-sm font-bold text-gray-700">Total général</td>
+                  {/* ligne-recherche-totaux */}
+                  <tr className="bg-emerald-50 border-b border-emerald-100">
+                    <td colSpan={2} className="px-4 py-2">
+              <div className='flex items-center gap-2 w-full min-w-0 bg-gray-50 border border-gray-200 rounded-xl px-3 py-2'>
+                <Search size={16} className='text-gray-400' />
+                <input type='text' value={daySearch} onChange={e => setDaySearch(e.target.value)} placeholder='Rechercher une journee de vente (ex : 12/11 ou 12/11/2026)...' className='flex-1 bg-transparent outline-none text-sm' />
+                {daySearch && (<button type='button' onClick={() => setDaySearch('')} className='text-xs text-gray-400 hover:text-gray-600'>Effacer</button>)}
+              </div>
+                    </td>
+                    <td colSpan={2} className="px-4 py-2 text-right text-sm font-bold text-gray-700">Total général</td>
                     <td className="px-4 py-2 text-right text-sm font-bold text-gray-900">{customerStats.totalAchats.toLocaleString()}</td>
                     <td className="px-4 py-2 text-right text-sm font-bold text-emerald-600">{customerStats.totalPaye.toLocaleString()}</td>
                     <td className="px-4 py-2 text-right text-sm font-bold text-red-600">{customerStats.totalReste.toLocaleString()}</td>
-                    <td colSpan={2} />
+                    <td colSpan={2} className="px-4 py-2 text-right">
+<button type='button' onClick={() => setShowVersement(true)} className='px-3 py-2 bg-emerald-500 text-white rounded-xl hover:bg-emerald-600 text-sm font-medium shadow-sm'>Versement</button>
+                    </td>
                   </tr>
                   <tr>
                     <th className="px-4 py-3 text-left text-sm font-medium text-gray-600">Date</th>
