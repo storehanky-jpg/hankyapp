@@ -197,7 +197,6 @@ export default function ReportsPage() {
         {selectedPeriod !== 'custom' && (<label className='text-sm text-gray-600'>Choisir la date <input type='date' value={repRef} onChange={e => setRepRef(e.target.value)} className='ml-1 px-2 py-1 border rounded-lg text-sm' /></label>)}
         <label className='text-sm text-gray-600'>Du <input type='date' value={repFrom} onChange={e => { setRepFrom(e.target.value); setSelectedPeriod('custom'); }} className='ml-1 px-2 py-1 border rounded-lg text-sm' /></label>
         <label className='text-sm text-gray-600'>Au <input type='date' value={repTo} onChange={e => { setRepTo(e.target.value); setSelectedPeriod('custom'); }} className='ml-1 px-2 py-1 border rounded-lg text-sm' /></label>
-        <span className='text-sm font-medium text-amber-700'>Du {format(periodRange.fromDate, 'EEE dd/MM/yyyy', { locale: fr })} au {format(periodRange.toDate, 'EEE dd/MM/yyyy', { locale: fr })}</span>
       </div>
 
       {/* KPIs */}
