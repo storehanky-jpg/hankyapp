@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import {
   Plus, Trash2, Edit2, X, Printer, Store, Package, Scale,
   Check, Clock, ArrowLeft, Search, FileText, FileCheck,
@@ -77,6 +77,8 @@ export default function BulkSalesPage() {
   const { bulkSales, setBulkSales, sales, setSales, shopSales, setShopSales, customers } = useApp();
   const [selectedCustomerId, setSelectedCustomerId] = useState<string | null>(null);
   const [search, setSearch] = useState('');
+  const clientSearchRef = useRef<HTMLInputElement>(null);
+  useEffect(() => { if (!selectedCustomerId) setTimeout(() => clientSearchRef.current?.focus(), 50); }, [selectedCustomerId]);
   const [fiscalInfo, setFiscalInfo] = useState<FiscalInfo | null>(null);
   const [activeTab, setActiveTab] = useState<'ventes' | 'tarifs'>('ventes');
   const [showFactureModal, setShowFactureModal] = useState(false);
@@ -831,7 +833,7 @@ const openDocs = async (kind: string) => {
   if (selectedCustomer) {
     return (
       <div className="space-y-6">
-        <button onClick={() => setSelectedCustomerId(null)}
+        <button onClick={() => { setSelectedCustomerId(null); setSearch(''); }}
           className="flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors text-sm font-medium">
           <ArrowLeft size={18} /> Retour aux ventes
         </button>
@@ -1591,7 +1593,7 @@ const openDocs = async (kind: string) => {
       {/* Search */}
       <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-xl px-4 py-3 shadow-sm">
         <Search size={16} className="text-gray-400" />
-        <input type="text" placeholder="Rechercher un client..." value={search}
+        <input type="text" ref={clientSearchRef} placeholder="Rechercher un client..." value={search}
           onChange={e => setSearch(e.target.value)}
           className="flex-1 bg-transparent outline-none text-sm" />
       </div>
