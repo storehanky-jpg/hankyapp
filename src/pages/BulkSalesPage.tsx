@@ -952,7 +952,7 @@ const openDocs = async (kind: string) => {
                 <input type='text' value={daySearch} onChange={e => setDaySearch(e.target.value)} placeholder='Rechercher une journee de vente (ex : 12/11 ou 12/11/2026)...' className='flex-1 bg-transparent outline-none text-sm' />
                 {daySearch && (<button type='button' onClick={() => setDaySearch('')} className='text-xs text-gray-400 hover:text-gray-600'>Effacer</button>)}
               </div>
-            </div>
+            
               <div className='flex items-center gap-4 text-sm whitespace-nowrap'>
                 <span className='text-gray-600'>Total <b className='text-gray-900'>{customerStats.totalAchats.toLocaleString()}</b></span>
                 <span className='text-emerald-600'>Versé <b className='text-emerald-700'>{customerStats.totalPaye.toLocaleString()}</b></span>
@@ -981,6 +981,7 @@ const openDocs = async (kind: string) => {
                   </div>
                 </div>
               )}
+            </div>
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead className="bg-gray-50">
