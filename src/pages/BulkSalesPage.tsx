@@ -147,7 +147,7 @@ export default function BulkSalesPage() {
 
   const customerStats = useMemo(() => {
     const totalAchats = customerSales.reduce((s, x) => s + x.total_amount, 0);
-    const totalPaye = customerSales.reduce((s, x) => s + x.amount_paid, 0);
+    const totalPaye = customerSales.reduce((s, x) => s + Math.min(x.amount_paid, x.total_amount), 0);
     const totalReste = totalAchats - totalPaye;
     return { totalAchats, totalPaye, totalReste, count: customerSales.length };
   }, [customerSales]);
